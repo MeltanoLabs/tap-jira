@@ -10,7 +10,7 @@ from http import HTTPStatus
 from typing import TYPE_CHECKING, Any
 
 from singer_sdk import typing as th  # JSON Schema typing helpers
-from singer_sdk.pagination import JSONPathPaginator, OffsetPaginator
+from singer_sdk.pagination import OffsetPaginator
 
 from tap_jira.client import JiraStartAtPaginatedStream, JiraStream, ResumableAPIError
 
@@ -1841,11 +1841,6 @@ class IssueStream(JiraStream[str]):
         Property("created", DateTimeType),
         Property("updated", DateTimeType),
     ).to_dict()
-
-    @override
-    def get_new_paginator(self) -> JSONPathPaginator:
-        """Return a new paginator for this stream."""
-        return JSONPathPaginator(jsonpath=self.next_page_token_jsonpath)
 
     @override
     def get_url_params(
