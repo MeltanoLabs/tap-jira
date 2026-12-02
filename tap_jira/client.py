@@ -28,8 +28,8 @@ _TNextPageToken = TypeVar("_TNextPageToken")
 class ResumableAPIError(Exception):
     """Exception raised for resumable API errors."""
 
-    @override
     def __init__(self, message: str, response: requests.Response) -> None:
+        """Keep the failed response as an attribute."""
         super().__init__(message)
         self.response = response
 
