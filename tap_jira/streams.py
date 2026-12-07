@@ -302,6 +302,7 @@ class ServerInfoStream(JiraStartAtPaginatedStream):
     replication_key = "serverTime"
     replication_method = "INCREMENTAL"
     instance_name = ""
+    records_jsonpath = "$"
 
     schema = PropertiesList(
         Property("baseUrl", StringType),
@@ -1917,6 +1918,7 @@ class PermissionStream(JiraStartAtPaginatedStream):
     name = "permissions"
     path = "/permissions"
     instance_name = ""
+    records_jsonpath = "$"
 
     schema = PropertiesList(
         Property(
@@ -2916,6 +2918,7 @@ class FilterDefaultShareScopeStream(JiraStartAtPaginatedStream):
     replication_key = "scope"
     replication_method = "INCREMENTAL"
     instance_name = ""
+    records_jsonpath = "$"
 
     schema = PropertiesList(
         Property("scope", StringType),
