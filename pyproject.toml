@@ -42,11 +42,11 @@ tap-jira = "tap_jira.tap:TapJira.cli"
 
 [dependency-groups]
 dev = [
-  "mypy>=2.4.1",
+  "mypy>=2.5.0",
   "pytest>=9.2.0",
-  "ruff>=0.17.6",
+  "ruff>=0.17.8",
   "singer-sdk[testing]",
-  "ty>=0.0.112",
+  "ty>=1.5.0",
   "types-requests>=2.33.0.20261030",
 ]
 
